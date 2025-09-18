@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maanas Setu - Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base & Typography --- */
+        :root {
+            --primary-color: #5d8e78;
+            --secondary-color: #8c7b64;
+            --background-light: #f5f4f2;
+            --background-dark: #e8e6e3;
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --shadow-soft: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            background-color: #fff;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .main-nav li {
+            margin-left: 25px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), #70b06b);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #70b06b, var(--primary-color));
+        }
+
+        .btn-secondary {
+            background-color: #fff;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* --- Hero Section --- */
+        .games-hero {
+            background: linear-gradient(135deg, #e6f7e4, #f8f6e9);
+            padding: 120px 0;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--text-dark);
+        }
+
+        /* --- Games & Cards --- */
+        .games-menu {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .games-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .game-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            max-width: 350px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .game-card h4 {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* --- Game Sections --- */
+        .game-section {
+            display: none; /* All game sections are hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 0;
+        }
+
+        .game-section.visible {
+            display: flex; /* Only one game section is visible at a time */
+        }
+        
+        .game-area-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .go-back-btn {
+            margin-top: 40px;
+        }
+        
+        /* --- Guess the Number Game specific styles --- */
+        .guess-game-container {
+            max-width: 400px;
+            text-align: center;
+            margin: 20px auto;
+        }
+
+        .guess-game-container input {
+            padding: 10px;
+            font-size: 1.2rem;
+            margin: 10px 0;
+            width: 80%;
+            text-align: center;
+        }
+        
+        /* --- Dino Game specific styles --- */
+        #dino-game-window {
+            width: 800px;
+            height: 250px;
+            border-bottom: 2px solid #333;
+            margin-bottom: 20px;
+            position: relative;
+            background-color: #e6f7e4;
+            overflow: hidden;
+        }
+        
+        #dino-character {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            position: absolute;
+            bottom: 0;
+            left: 50px;
+            border-radius: 50%;
+        }
+        
+        #dino-obstacle {
+            width: 20px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: 0;
+            right: -20px;
+            animation: moveObstacle 1.5s linear infinite;
+        }
+        
+        @keyframes moveObstacle {
+            0% {
+                right: -20px;
+            }
+            100% {
+                right: 800px;
+            }
+        }
+        
+        .jump {
+            animation: jump 0.5s linear;
+        }
+        
+        @keyframes jump {
+            0% {
+                bottom: 0;
+            }
+            50% {
+                bottom: 120px;
+            }
+            100% {
+                bottom: 0;
+            }
+        }
+        
+        .score-display {
+            font-size: 1.5em;
+            color: #333;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 800px) {
+            #dino-game-window {
+                width: 100%;
+            }
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* --- Animations & Responsive --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            .main-nav ul {
+                margin-top: 10px;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .content-grid, .games-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">Maanas Setu</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="games-hero" id="games-menu">
+            <div class="container">
+                <h1 class="hero-title">Games for Your Mind</h1>
+                <p class="hero-subtitle">Engage your mind and relax with these simple, stress-free games.</p>
+                
+                <div class="games-grid">
+                    <div class="game-card" data-game="dino-game">
+                        <h4>Streaks Game</h4>
+                        <p>An addictive game to test your focus and reflexes.</p>
+                        <button class="btn btn-secondary start-game-btn">Play Now</button>
+                    </div>
+                    
+                    <div class="game-card" data-game="guess-the-number">
+                        <h4>Guess the Number!</h4>
+                        <p>A classic game to challenge your intuition and concentration.</p>
+                        <button class="btn btn-secondary start-game-btn">Play Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="dino-game" class="game-section">
+            <div class="game-header">
+                <h1>Streaks Game</h1>
+                <p>Press any key to jump and avoid the obstacles!</p>
+            </div>
+            <div id="dino-game-area" class="game-area-container">
+                <div id="dino-game-window">
+                    <div id="dino-character"></div>
+                    <div id="dino-obstacle"></div>
+                </div>
+            </div>
+            <div class="score-display">Score: <span id="dino-score">0</span></div>
+            <button class="btn btn-secondary go-back-btn">Go Back</button>
+        </section>
+        
+        <section id="guess-the-number" class="game-section">
+            <div class="game-header">
+                <h1>Guess the Number!</h1>
+                <p>I'm thinking of a number between 1 and 100. Can you guess it?</p>
+            </div>
+            <div class="guess-game-container game-area-container">
+                <input type="number" id="guessInput" placeholder="Enter your guess">
+                <br>
+                <button id="submitGuess" class="btn btn-primary">Submit Guess</button>
+                <p id="message"></p>
+            </div>
+            <button class="btn btn-secondary go-back-btn">Go Back</button>
+        </section>
+
+    </main>
+    
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Maanas Setu. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const gamesMenu = document.getElementById('games-menu');
+            const gameCards = document.querySelectorAll('.game-card');
+            const gameSections = document.querySelectorAll('.game-section');
+            const goBackButtons = document.querySelectorAll('.go-back-btn');
+
+            // --- Game Navigation Logic ---
+            gameCards.forEach(card => {
+                const playButton = card.querySelector('.start-game-btn');
+                playButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const gameId = card.getAttribute('data-game');
+                    const targetSection = document.getElementById(gameId);
+                    
+                    gamesMenu.style.display = 'none';
+                    if (targetSection) {
+                        targetSection.classList.add('visible');
+                    }
+                });
+            });
+            
+            goBackButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    gameSections.forEach(section => {
+                        section.classList.remove('visible');
+                    });
+                    gamesMenu.style.display = 'flex';
+                });
+            });
+
+            // --- Guess the Number Logic ---
+            let randomNumber;
+            const guessInput = document.getElementById('guessInput');
+            const submitButton = document.getElementById('submitGuess');
+            const message = document.getElementById('message');
+            let guesses = 0;
+
+            document.querySelector('[data-game="guess-the-number"]').addEventListener('click', () => {
+                randomNumber = Math.floor(Math.random() * 100) + 1;
+                guesses = 0;
+                message.textContent = '';
+                guessInput.value = '';
+                submitButton.disabled = false;
+            });
+            
+            submitButton.addEventListener('click', () => {
+                const userGuess = parseInt(guessInput.value);
+                if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+                    message.textContent = 'Please enter a valid number between 1 and 100.';
+                    message.style.color = 'red';
+                    return;
+                }
+                guesses++;
+                if (userGuess === randomNumber) {
+                    message.textContent = `Congratulations! You guessed the number in ${guesses} guesses.`;
+                    message.style.color = 'green';
+                    submitButton.disabled = true;
+                } else if (userGuess < randomNumber) {
+                    message.textContent = 'Your guess is too low!';
+                    message.style.color = 'red';
+                } else {
+                    message.textContent = 'Your guess is too high!';
+                    message.style.color = 'red';
+                }
+            });
+
+            // --- Dino Game Logic ---
+            const dinoCharacter = document.getElementById('dino-character');
+            const dinoObstacle = document.getElementById('dino-obstacle');
+            const dinoScoreDisplay = document.getElementById('dino-score');
+            const dinoGameArea = document.getElementById('dino-game-area');
+            let dinoScore = 0;
+            let dinoGameActive = false;
+            let gameLoop;
+            
+            function dinoJump() {
+                if (dinoCharacter && !dinoCharacter.classList.contains('jump') && dinoGameActive) {
+                    dinoCharacter.classList.add('jump');
+                    setTimeout(function() {
+                        dinoCharacter.classList.remove('jump');
+                    }, 500);
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (document.getElementById('dino-game').classList.contains('visible')) {
+                    dinoJump();
+                }
+            });
+            
+            function startGameLoop() {
+                if (dinoGameActive) return;
+                dinoGameActive = true;
+                dinoScore = 0;
+                dinoScoreDisplay.textContent = dinoScore;
+
+                dinoObstacle.style.animation = 'moveObstacle 1.5s linear infinite';
+                
+                gameLoop = setInterval(function() {
+                    let characterBottom = parseInt(window.getComputedStyle(dinoCharacter).getPropertyValue('bottom'));
+                    let obstacleRight = parseInt(window.getComputedStyle(dinoObstacle).getPropertyValue('right'));
+
+                    if (obstacleRight > 780 && obstacleRight < 790) {
+                        dinoScore++;
+                        dinoScoreDisplay.textContent = dinoScore;
+                    }
+                    
+                    if (obstacleRight > 730 && obstacleRight < 780 && characterBottom <= 50) {
+                        dinoGameActive = false;
+                        clearInterval(gameLoop);
+                        alert('Game Over! Your score: ' + dinoScore);
+                        dinoScore = 0;
+                        dinoScoreDisplay.textContent = dinoScore;
+                        location.reload();
+                    }
+                }, 10);
+            }
+            
+            document.querySelector('[data-game="dino-game"] .start-game-btn').addEventListener('click', startGameLoop);
+        });
+    </script>
+</body>
+</html>

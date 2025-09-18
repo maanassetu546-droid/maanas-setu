@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maanas Setu - Your Mind's Bridge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base & Typography --- */
+        :root {
+            --primary-color: #5d8e78;
+            --secondary-color: #8c7b64;
+            --background-light: #f5f4f2;
+            --background-dark: #e8e6e3;
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --shadow-soft: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* --- The Falling Emojis Effect --- */
+        .falling-emojis-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .falling-emoji {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotateZ(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(110vh) rotateZ(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* --- Header & Navigation --- */
+        .main-header {
+            background-color: #fff;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .main-nav li {
+            margin-left: 25px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), #70b06b);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #70b06b, var(--primary-color));
+        }
+
+        .btn-secondary {
+            background-color: #fff;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background: linear-gradient(135deg, #e6f7e4, #f8f6e9);
+            padding: 120px 0;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .streak-counter {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--text-dark);
+        }
+        
+        /* --- Streak Counter Position --- */
+        .hero-header-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero-content-top {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+        }
+        
+        .hero-content-center {
+            text-align: center;
+            width: 100%;
+        }
+
+        /* --- Main Sections --- */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+        .content-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            text-align: left;
+        }
+
+        .about-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .about-text, .about-image-container {
+            flex: 1;
+        }
+
+        /* --- Features & Cards --- */
+        .features-section {
+            background-color: var(--background-dark);
+        }
+
+        .features-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            max-width: 350px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-card h4 {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* --- Tool Sections --- */
+        .tool-section {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .tool-section.hidden {
+            display: none;
+        }
+
+        .mood-dashboard-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mood-card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 250px;
+        }
+        
+        .mood-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        #journal-entry {
+            width: 100%;
+            min-height: 250px;
+            border: 2px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            resize: vertical;
+            outline: none;
+        }
+
+        .journal-entry-display {
+            text-align: left;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .technique-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .technique-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .audio-player {
+            margin-top: 20px;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin: 30px 0;
+        }
+
+        .timer-controls button {
+            margin: 0 10px;
+        }
+        
+        .coming-soon {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed var(--secondary-color);
+            border-radius: 10px;
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* --- Animations & Responsive --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            .main-nav ul {
+                margin-top: 10px;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .content-grid, .features-grid, .technique-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="falling-emojis-container"></div>
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">Maanas Setu</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <h2 id="welcome-message" class="hero-title">Welcome!</h2>
+                <div class="streak-counter">
+                    My Streaks: <span id="streak-count">0</span> 🔥
+                </div>
+                <p class="hero-subtitle">Maanas Setu is your personal space to relax, focus, and find inner peace.</p>
+                <a href="#features" class="btn btn-primary">Start Your Journey</a>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container content-grid">
+                <div class="about-text">
+                    <h3 class="section-title">Why Maanas Setu?</h3>
+                    <p>We are a community built to support your mental well-being with innovative tools and a compassionate approach. From guided exercises to a personal journal, we provide the resources you need to be a better friend to your mind.</p>
+                </div>
+                <div class="about-image-container">
+                    <img src="https://images.unsplash.com/photo-1543940176-b3333334812a?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Person meditating" class="about-image">
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <div class="container">
+                <h3 class="section-title">Your Personal Wellness Dashboard</h3>
+                <div class="features-grid">
+                    <div class="feature-card" data-feature="journal">
+                        <h4>Your Private Journal</h4>
+                        <p>A secure, personal space to log your thoughts and track your mood. Your entries are for your eyes only.</p>
+                        <a href="#journal" class="btn btn-secondary">Start Writing</a>
+                    </div>
+                    <div class="feature-card" data-feature="techniques">
+                        <h4>Mindful Techniques</h4>
+                        <p>Explore a library of guided breathing exercises, calming sounds, and positive affirmations to relax your mind.</p>
+                        <a href="#techniques" class="btn btn-secondary">Explore Tools</a>
+                    </div>
+                    <div class="feature-card" data-feature="mood-dashboard">
+                        <h4>Mood Dashboard</h4>
+                        <p>Track your mood and explore specific dashboards for anxiety, depression, and burnout.</p>
+                        <a href="#mood-dashboard" class="btn btn-secondary">Open Dashboard</a>
+                    </div>
+                    <div class="feature-card" data-feature="sleep-schedule">
+                        <h4>Sleep Schedule</h4>
+                        <p>Optimize your sleep with smart tools like screen locks and blue light warnings.</p>
+                        <a href="#sleep-schedule" class="btn btn-secondary">Open Tools</a>
+                    </div>
+                    <div class="feature-card" data-feature="study-mode">
+                        <h4>Study Mode</h4>
+                        <p>Improve focus with dedicated tools, including a focus timer and an AI assistant.</p>
+                        <a href="#study-mode" class="btn btn-secondary">Open Tools</a>
+                    </div>
+                    <div class="feature-card" data-feature="hobby-dashboard">
+                        <h4>Hobby Dashboard</h4>
+                        <p>Connect with people who share your hobbies, like dancing, drawing, and music.</p>
+                        <a href="#hobby-dashboard" class="btn btn-secondary">Open Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journal" class="tool-section hidden">
+            <div class="container">
+                <h3 class="section-title">My Journal</h3>
+                <textarea id="journal-entry" placeholder="How are you feeling today?"></textarea>
+                <button id="save-button" class="btn btn-primary">Save Entry</button>
+                <div class="journal-entry-display" id="journal-entry-display"></div>
+            </div>
+        </section>
+        
+        <section id="techniques" class="tool-section hidden">
+            <div class="container">
+                <h3 class="section-title">Mindful Techniques</h3>
+                <div class="technique-grid">
+                    <div class="technique-card">
+                        <h4>Guided Breathing</h4>
+                        <p>A simple 5-minute exercise to calm your nervous system.</p>
+                        <button class="btn btn-secondary start-breathing">Start</button>
+                    </div>
+                    <div class="technique-card">
+                        <h4>Calming Sounds</h4>
+                        <p>Listen to a collection of nature sounds to help you relax.</p>
+                        <audio controls class="audio-player">
+                            <source src="calm-sound.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mood-dashboard" class="tool-section hidden">
+            <div class="container">
+                <h3 class="section-title">Mood Dashboard</h3>
+                <p>Track your feelings and explore tools for specific moods.</p>
+                <div class="mood-dashboard-grid">
+                    <div class="mood-card">
+                        <h4>Anxiety</h4>
+                        <p>Find counselors and breathing exercises.</p>
+                        <div class="coming-soon">Coming Soon!</div>
+                    </div>
+                    <div class="mood-card">
+                        <h4>Depression</h4>
+                        <p>Access workshops and supportive resources.</p>
+                        <div class="coming-soon">Coming Soon!</div>
+                    </div>
+                    <div class="mood-card">
+                        <h4>Burnout</h4>
+                        <p>AI-assisted timetables and lo-fi music.</p>
+                        <div class="coming-soon">Coming Soon!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sleep-schedule" class="tool-section hidden">
+            <div class="container">
+                <h3 class="section-title">Sleep Schedule</h3>
+                <p>Optimize your sleep with smart tools and routines.</p>
+                <div class="coming-soon">
+                    Sleep tools like screen lock and blue light filters coming soon!
+                </div>
+            </div>
+        </section>
+
+        <section id="study-mode" class="tool-section hidden">
+            <div class="container">
+                <h3 class="section-title">Study Mode</h3>
+                <p>Boost your focus and productivity while studying.</p>
+                <div class="coming-soon">
+                    Focus mode dashboard and AI assistant coming soon!
+                </div>
+            </div>
+        </section>
+
+        <section id="hobby-dashboard" class="tool-section hidden">
+            <div class="container">
+                <h3 class="section-title">Hobby Dashboard</h3>
+                <p>Connect with others and share your passions. Uploading photos and videos coming soon!</p>
+                <div class="coming-soon">
+                    Share your dance, singing, or drawing skills with the community soon!
+                </div>
+            </div>
+        </section>
+
+        <section id="timer" class="tool-section hidden">
+            <div class="container">
+                <h3 class="section-title">Focus Timer</h3>
+                <div class="timer-display">
+                    <span id="minutes">25</span>:<span id="seconds">00</span>
+                </div>
+                <div class="timer-controls">
+                    <button id="start-timer" class="btn btn-primary">Start</button>
+                    <button id="pause-timer" class="btn btn-secondary">Pause</button>
+                    <button id="reset-timer" class="btn btn-secondary">Reset</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Maanas Setu. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const featuresGrid = document.querySelector('.features-grid');
+            const toolSections = document.querySelectorAll('.tool-section');
+            const journalEntry = document.getElementById('journal-entry');
+            const saveButton = document.getElementById('save-button');
+            const journalDisplay = document.getElementById('journal-entry-display');
+            const welcomeMessage = document.getElementById('welcome-message');
+            const streakCount = document.getElementById('streak-count');
+            const fallingEmojisContainer = document.querySelector('.falling-emojis-container');
+            
+            // --- Dynamic Welcome Message and Streak Counter ---
+            const today = new Date().toDateString();
+            
+            welcomeMessage.textContent = 'Welcome!';
+            
+            // Streak Counter Logic
+            let streak = 0;
+            const lastVisit = localStorage.getItem('lastVisit');
+            if (lastVisit === today) {
+                streak = parseInt(localStorage.getItem('streak')) || 1;
+            } else {
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                if (lastVisit === yesterday.toDateString()) {
+                    streak = (parseInt(localStorage.getItem('streak')) || 0) + 1;
+                } else {
+                    streak = 1;
+                }
+                localStorage.setItem('streak', streak);
+                localStorage.setItem('lastVisit', today);
+            }
+            streakCount.textContent = streak;
+
+            // --- Journal and Timer Logic ---
+            const savedEntry = localStorage.getItem('maanas-setu-journal');
+            if (savedEntry) {
+                journalDisplay.innerHTML = `<strong>Your Last Entry:</strong><br>${savedEntry.replace(/\n/g, '<br>')}`;
+            }
+
+            saveButton.addEventListener('click', () => {
+                if (journalEntry.value.trim() !== '') {
+                    localStorage.setItem('maanas-setu-journal', journalEntry.value);
+                    journalDisplay.innerHTML = `<strong>Your Entry Saved!</strong><br>${journalEntry.value.replace(/\n/g, '<br>')}`;
+                    journalEntry.value = '';
+                    alert('Your journal entry has been saved!');
+                } else {
+                    alert('Please write something before saving.');
+                }
+            });
+
+            featuresGrid.addEventListener('click', (e) => {
+                const card = e.target.closest('.feature-card');
+                if (card) {
+                    const featureId = card.getAttribute('data-feature');
+                    const targetSection = document.getElementById(featureId);
+
+                    toolSections.forEach(section => {
+                        section.classList.add('hidden');
+                    });
+
+                    if (targetSection) {
+                        targetSection.classList.remove('hidden');
+                    }
+                }
+            });
+
+            const startButton = document.getElementById('start-timer');
+            const pauseButton = document.getElementById('pause-timer');
+            const resetButton = document.getElementById('reset-timer');
+            const minutesDisplay = document.getElementById('minutes');
+            const secondsDisplay = document.getElementById('seconds');
+            let totalSeconds = 25 * 60;
+            let interval;
+
+            function updateTimerDisplay() {
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                minutesDisplay.textContent = String(minutes).padStart(2, '0');
+                secondsDisplay.textContent = String(seconds).padStart(2, '0');
+            }
+
+            function startTimer() {
+                if (interval) return;
+                interval = setInterval(() => {
+                    if (totalSeconds <= 0) {
+                        clearInterval(interval);
+                        alert("Time's up! Take a break.");
+                        return;
+                    }
+                    totalSeconds--;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+
+            function pauseTimer() {
+                clearInterval(interval);
+                interval = null;
+            }
+
+            function resetTimer() {
+                clearInterval(interval);
+                interval = null;
+                totalSeconds = 25 * 60;
+                updateTimerDisplay();
+            }
+
+            startButton.addEventListener('click', startTimer);
+            pauseButton.addEventListener('click', pauseTimer);
+            resetButton.addEventListener('click', resetTimer);
+
+            updateTimerDisplay();
+
+            // --- Falling Emojis Logic ---
+            const emojis = ['🍀', '🌸', '❄️'];
+            const numberOfEmojis = 40;
+            for (let i = 0; i < numberOfEmojis; i++) {
+                const emoji = document.createElement('div');
+                emoji.classList.add('falling-emoji');
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = `${Math.random() * 100}vw`;
+                emoji.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                emoji.style.animationDelay = `${Math.random() * 5}s`;
+                emoji.style.opacity = `${Math.random() * 0.7 + 0.3}`;
+                fallingEmojisContainer.appendChild(emoji);
+            }
+        });
+    </script>
+</body>
+</html>
